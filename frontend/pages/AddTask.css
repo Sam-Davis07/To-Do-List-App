@@ -1,0 +1,28 @@
+
+.add-task-container {
+    width: 400px;
+    margin: 50px auto;
+}
+
+.add-task-container h2 {
+    margin-bottom: 20px;
+}
+
+.add-task-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.add-task-container input {
+    padding: 10px;
+    font-size: 16px;
+}
+
+.add-task-container button {
+    padding: 10px;
+    background-color: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}

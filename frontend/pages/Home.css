@@ -1,0 +1,126 @@
+.task-details {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.task-details h2 {
+    margin-bottom: 5px;
+    color: #222;
+}
+
+.task-subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #555;
+}
+
+.task-name {
+    font-weight: 500;
+}
+
+/* Status */
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.completed {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.incomplete {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* Action buttons */
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toggle-btn {
+    width: 130px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.delete-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.green-btn {
+    background-color: #16a34a;
+}
+
+.green-btn:hover {
+    background-color: #15803d;
+}
+
+.red-btn {
+    background-color: #dc2626;
+}
+
+.red-btn:hover {
+    background-color: #b91c1c;
+}
+
+.delete-btn {
+    background-color: #555;
+}
+
+.delete-btn:hover {
+    background-color: #333;
+}
+
+.empty-message {
+    text-align: center;
+    color: #888;
+    padding: 30px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+th:last-child {
+    width: 280px;
+}
