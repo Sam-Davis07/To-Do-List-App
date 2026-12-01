@@ -1,36 +1,70 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import "./Home.css";
 
+interface Task {
+    id: string;
+    title: string;
+    status: string;
+}
+
 function Home() {
-    const [tasks, setTasks] = useState([
-        { id: "1", name: "Complete Assignment", status: "Incomplete" },
-        { id: "2", name: "Hello Jii", status: "Completed" },
-        { id: "3", name: "Hello Worldddddd", status: "Incomplete" },
-    ]);
 
-    const toggleStatus = (id: string) => {
-        const updatedTasks = tasks.map((task) => {
-            if (task.id === id) {
-                return {
-                    ...task,
-                    status: task.status === "Completed" 
-                        ? "Incomplete" 
-                        : "Completed",
-                };
-            }
+    const [tasks, setTasks] = useState<Task[]>([]);
 
-            return task;
-        });
+    const fetchTasks = async () => {
+        try {
+            const response = await axios.get(
+                "http://localhost:5000/api/tasks"
+            );
 
-        setTasks(updatedTasks);
+            setTasks(response.data);
+
+        } catch (error) {
+            console.log("Error fetching tasks", error);
+        }
     };
 
-    const deleteTask = (id: string) => {
-        setTasks(tasks.filter((task) => task.id !== id));
+    useEffect(() => {
+        fetchTasks();
+    }, []);
+
+    const toggleStatus = async (id: string, currentStatus: string) => {
+
+        const newStatus =
+            currentStatus === "Completed"
+                ? "Incomplete"
+                : "Completed";
+
+        try {
+            await axios.put(
+                `http://localhost:5000/api/tasks/${id}`,
+                { status: newStatus }
+            );
+
+            fetchTasks();
+
+        } catch (error) {
+            console.log("Error updating task", error);
+        }
+    };
+
+    const deleteTask = async (id: string) => {
+        try {
+            await axios.delete(
+                `http://localhost:5000/api/tasks/${id}`
+            );
+
+            fetchTasks();
+
+        } catch (error) {
+            console.log("Error deleting task", error);
+        }
     };
 
     return (
         <div className="task-details">
+
             <h2>Task Details</h2>
             <p className="task-subtitle">Manage your daily tasks</p>
 
@@ -46,7 +80,10 @@ function Home() {
                 <tbody>
                     {tasks.map((task) => (
                         <tr key={task.id}>
-                            <td className="task-name">{task.name}</td>
+
+                            <td className="task-name">
+                                {task.title}
+                            </td>
 
                             <td>
                                 <span
@@ -61,13 +98,16 @@ function Home() {
                             </td>
 
                             <td className="actions">
+
                                 <button
                                     className={`toggle-btn ${
                                         task.status === "Completed"
-                                            ? "green-btn"
-                                            : "red-btn"
+                                            ? "red-btn"
+                                            : "green-btn"
                                     }`}
-                                    onClick={() => toggleStatus(task.id)}
+                                    onClick={() =>
+                                        toggleStatus(task.id, task.status)
+                                    }
                                 >
                                     {task.status === "Completed"
                                         ? "Mark Incomplete"
@@ -80,6 +120,7 @@ function Home() {
                                 >
                                     Delete
                                 </button>
+
                             </td>
                         </tr>
                     ))}
@@ -91,8 +132,10 @@ function Home() {
                             </td>
                         </tr>
                     )}
+
                 </tbody>
             </table>
+
         </div>
     );
 }
