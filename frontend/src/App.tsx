@@ -1,17 +1,23 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-import Navbar from "../components/Navbar";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
 import Home from "../pages/Home";
 import AddTask from "../pages/AddTask";
+import ProtectedLayout from "../components/ProtectedLayout";
 
 function App() {
     return (
         <BrowserRouter>
-            <Navbar />
-
             <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/add-task" element={<AddTask />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+
+                <Route element={<ProtectedLayout />}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/add-task" element={<AddTask />} />
+                </Route>
+
+                <Route path="*" element={<Navigate to="/login" />} />
             </Routes>
         </BrowserRouter>
     );

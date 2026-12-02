@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../src/api";
 import "./AddTask.css";
 
 function AddTask() {
@@ -20,9 +20,9 @@ function AddTask() {
         }
 
         try {
-            await axios.post("http://localhost:5000/api/tasks", {
-                title: title,
-                status: status
+            await api.post("/tasks", {
+                title,
+                status
             });
 
             alert("Task added successfully!");

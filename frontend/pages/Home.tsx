@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../src/api";
 import "./Home.css";
 
 interface Task {
@@ -14,12 +15,8 @@ function Home() {
 
     const fetchTasks = async () => {
         try {
-            const response = await axios.get(
-                "http://localhost:5000/api/tasks"
-            );
-
+            const response = await api.get("/tasks");
             setTasks(response.data);
-
         } catch (error) {
             console.log("Error fetching tasks", error);
         }
@@ -31,16 +28,14 @@ function Home() {
 
     const toggleStatus = async (id: string, currentStatus: string) => {
 
-        const newStatus =
-            currentStatus === "Completed"
-                ? "Incomplete"
-                : "Completed";
+        const newStatus = currentStatus === "Completed"
+            ? "Incomplete"
+            : "Completed";
 
         try {
-            await axios.put(
-                `http://localhost:5000/api/tasks/${id}`,
-                { status: newStatus }
-            );
+            await api.put(`/tasks/${id}`, {
+                status: newStatus
+            });
 
             fetchTasks();
 
@@ -51,12 +46,8 @@ function Home() {
 
     const deleteTask = async (id: string) => {
         try {
-            await axios.delete(
-                `http://localhost:5000/api/tasks/${id}`
-            );
-
+            await api.delete(`/tasks/${id}`);
             fetchTasks();
-
         } catch (error) {
             console.log("Error deleting task", error);
         }
@@ -80,38 +71,30 @@ function Home() {
                 <tbody>
                     {tasks.map((task) => (
                         <tr key={task.id}>
-
-                            <td className="task-name">
-                                {task.title}
-                            </td>
+                            <td className="task-name">{task.title}</td>
 
                             <td>
-                                <span
-                                    className={`status ${
-                                        task.status === "Completed"
-                                            ? "completed"
-                                            : "incomplete"
-                                    }`}
-                                >
+                                <span className={`status ${
+                                    task.status === "Completed"
+                                        ? "completed"
+                                        : "incomplete"
+                                }`}>
                                     {task.status}
                                 </span>
                             </td>
 
                             <td className="actions">
-
                                 <button
                                     className={`toggle-btn ${
                                         task.status === "Completed"
                                             ? "red-btn"
                                             : "green-btn"
                                     }`}
-                                    onClick={() =>
-                                        toggleStatus(task.id, task.status)
-                                    }
+                                    onClick={() => toggleStatus(task.id, task.status)}
                                 >
                                     {task.status === "Completed"
-                                        ? "Mark Incomplete"
-                                        : "Mark Complete"}
+                                        ? "Incompleted"
+                                        : "Completed"}
                                 </button>
 
                                 <button
@@ -120,7 +103,6 @@ function Home() {
                                 >
                                     Delete
                                 </button>
-
                             </td>
                         </tr>
                     ))}
@@ -132,7 +114,6 @@ function Home() {
                             </td>
                         </tr>
                     )}
-
                 </tbody>
             </table>
 

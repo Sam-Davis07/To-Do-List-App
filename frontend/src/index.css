@@ -25,6 +25,16 @@ body {
 .nav-links a {
     text-decoration: none;
     color: black;
+    margin-top: 10px;
+}
+
+.nav-links button {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
 .task-details {

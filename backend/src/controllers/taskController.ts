@@ -1,14 +1,21 @@
-import { Request, Response } from "express";
+import { Response } from "express";
 import pool from "../db";
+import { AuthRequest } from "../middleware/authMiddleware";
 
-export const getTasks = async (req: Request, res: Response) => {
+
+export const getTasks = async (req: AuthRequest, res: Response) => {
     try {
+        const userId = req.userId;
+
         const result = await pool.query(
-            "SELECT * FROM tasks ORDER BY created_at DESC"
+            "SELECT * FROM tasks WHERE user_id = $1 ORDER BY id ASC",
+            [userId]
         );
 
         res.json(result.rows);
+
     } catch (error) {
+        console.log(error);
         res.status(500).json({
             message: "Error fetching tasks"
         });
@@ -16,18 +23,22 @@ export const getTasks = async (req: Request, res: Response) => {
 };
 
 
-export const addTask = async (req: Request, res: Response) => {
+
+export const addTask = async (req: AuthRequest, res: Response) => {
     try {
-        const { title } = req.body;
+        const { title, status } = req.body;
+
+        const userId = req.userId;
 
         const result = await pool.query(
-            "INSERT INTO tasks (title) VALUES ($1) RETURNING *",
-            [title.trim()]
+            "INSERT INTO tasks (title, status, user_id) VALUES ($1, $2, $3) RETURNING *",
+            [title.trim(), status, userId]
         );
 
         res.status(201).json(result.rows[0]);
 
     } catch (error) {
+        console.log(error);
         res.status(500).json({
             message: "Error adding task"
         });
@@ -35,14 +46,15 @@ export const addTask = async (req: Request, res: Response) => {
 };
 
 
-export const updateTask = async (req: Request, res: Response) => {
+export const updateTask = async (req: AuthRequest, res: Response) => {
     try {
         const { id } = req.params;
         const { status } = req.body;
+        const userId = req.userId;
 
         const result = await pool.query(
-            "UPDATE tasks SET status = $1 WHERE id = $2 RETURNING *",
-            [status, id]
+            "UPDATE tasks SET status = $1 WHERE id = $2 AND user_id = $3 RETURNING *",
+            [status, id, userId]
         );
 
         if (result.rows.length === 0) {
@@ -54,20 +66,21 @@ export const updateTask = async (req: Request, res: Response) => {
         res.json(result.rows[0]);
 
     } catch (error) {
+        console.log(error);
         res.status(500).json({
             message: "Error updating task"
         });
     }
 };
 
-
-export const deleteTask = async (req: Request, res: Response) => {
+export const deleteTask = async (req: AuthRequest, res: Response) => {
     try {
         const { id } = req.params;
+        const userId = req.userId;
 
         const result = await pool.query(
-            "DELETE FROM tasks WHERE id = $1 RETURNING *",
-            [id]
+            "DELETE FROM tasks WHERE id = $1 AND user_id = $2 RETURNING *",
+            [id, userId]
         );
 
         if (result.rows.length === 0) {
@@ -81,6 +94,7 @@ export const deleteTask = async (req: Request, res: Response) => {
         });
 
     } catch (error) {
+        console.log(error);
         res.status(500).json({
             message: "Error deleting task"
         });

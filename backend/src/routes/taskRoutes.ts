@@ -1,3 +1,4 @@
+
 import { Router } from "express";
 
 import {
@@ -7,19 +8,15 @@ import {
     deleteTask
 } from "../controllers/taskController";
 
-import {
-    checkTask,
-    checkStatus
-} from "../middleware/taskMiddleware";
+import { verifyToken } from "../middleware/authMiddleware";
 
 const router = Router();
 
-router.get("/", getTasks);
+router.use(verifyToken);
 
-router.post("/", checkTask, addTask);
-
-router.put("/:id", checkStatus, updateTask);
-
-router.delete("/:id", deleteTask);
+router.get("/",verifyToken, getTasks);
+router.post("/",verifyToken, addTask);
+router.put("/:id",verifyToken, updateTask);
+router.delete("/:id",verifyToken, deleteTask);
 
 export default router;
